@@ -13,6 +13,17 @@ import (
 // Nodes younger than this are allowed to be not Ready yet.
 const nodeStartupGracePeriod = 5 * time.Minute
 
+// Node condition types where True is the healthy state, unlike the built-in
+// pressure conditions and node-problem-detector conditions where True is bad.
+// These are set by the EKS Auto Mode node monitoring agent:
+// https://docs.aws.amazon.com/eks/latest/userguide/node-health.html
+var positiveNodeConditions = map[corev1.NodeConditionType]bool{
+	"ContainerRuntimeReady": true,
+	"KernelReady":           true,
+	"NetworkingReady":       true,
+	"StorageReady":          true,
+}
+
 func CheckNodes(resources *corev1.NodeList) (results symptoms.SymptomList) {
 	const resourceType = "Node"
 
@@ -44,6 +55,10 @@ func CheckNodes(resources *corev1.NodeList) (results symptoms.SymptomList) {
 					add(symptoms.Critical, "older than 5 minutes and not Ready")
 				} else {
 					add(symptoms.Warning, "not ready")
+				}
+			case positiveNodeConditions[condition.Type]:
+				if condition.Status != corev1.ConditionTrue {
+					add(symptoms.Critical, fmt.Sprintf("has condition %s=%s: %s", condition.Type, condition.Status, condition.Reason))
 				}
 			case condition.Status != corev1.ConditionFalse:
 				add(symptoms.Critical, fmt.Sprintf("has condition %s=%s: %s", condition.Type, condition.Status, condition.Reason))
