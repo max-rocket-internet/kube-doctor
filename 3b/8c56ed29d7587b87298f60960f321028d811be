@@ -1,0 +1,22 @@
+internal/checkup/nodes.go
+  s_5ed336b3aa9e5e::t_82831f3a528659 16-26,59-61
+  s_5ed336b3aa9e5e::t_9b6883c67a55d5 62
+internal/checkup/nodes_test.go
+  s_5ed336b3aa9e5e::t_82831f3a528659 151-186
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "3b8c56ed29d7587b87298f60960f321028d811be",
+  "prompts": {},
+  "sessions": {
+    "s_5ed336b3aa9e5e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d8eba03c-495a-48f6-ba0a-648628677983",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Max Williams <max-rocket-internet@users.noreply.github.com>"
+    }
+  }
+}
